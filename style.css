@@ -6,10 +6,11 @@
   font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-/* Fundo escuro ocupando toda a altura da tela */
+/* Fundo base escuro ocupando toda a tela */
 html,
 body {
   height: 100%;
+  background-color: #020617;
 }
 
 body {
@@ -17,7 +18,6 @@ body {
   background: radial-gradient(circle at top, #16213b 0, #020617 55%);
   color: #e5e7eb;
 }
-
 
 /* Cabeçalho fixo com degradê e sombra */
 .header {
@@ -75,7 +75,12 @@ body {
   left: 0;
   width: 140%;
   height: 100%;
-  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.32) 50%, rgba(255,255,255,0) 100%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
   transform: skewX(-20deg) translateX(-100%);
   pointer-events: none;
   z-index: 2;
@@ -86,11 +91,24 @@ body {
 
 /* Animação do brilho deslizante na logo */
 @keyframes logo-shine {
-  0% { transform: skewX(-20deg) translateX(-100%); opacity: 0; }
-  20% { opacity: 0.32; }
-  50% { transform: skewX(-20deg) translateX(100%); opacity: 0.32; }
-  80% { opacity: 0; }
-  100% { transform: skewX(-20deg) translateX(100%); opacity: 0; }
+  0% {
+    transform: skewX(-20deg) translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.32;
+  }
+  50% {
+    transform: skewX(-20deg) translateX(100%);
+    opacity: 0.32;
+  }
+  80% {
+    opacity: 0;
+  }
+  100% {
+    transform: skewX(-20deg) translateX(100%);
+    opacity: 0;
+  }
 }
 
 /* Leve zoom e brilho extra na logo ao hover */
@@ -101,7 +119,6 @@ body {
 
 /* Desativa animação da logo para quem evita movimento */
 @media (prefers-reduced-motion: reduce) {
-  /* Remove o brilho animado na logo */
   .brand-logo::after {
     animation: none !important;
     opacity: 0 !important;
@@ -196,7 +213,7 @@ body {
   position: relative;
   overflow: hidden;
   will-change: transform, opacity;
-  animation: pulse 1.8s cubic-bezier(.4,0,.2,1) infinite;
+  animation: pulse 1.8s cubic-bezier(.4, 0, .2, 1) infinite;
 }
 
 /* Glow estático em volta do botão */
@@ -205,12 +222,12 @@ body {
   position: absolute;
   inset: 0;
   border-radius: 999px;
-  box-shadow: 0 12px 30px rgba(34,197,94,0.28);
+  box-shadow: 0 12px 30px rgba(34, 197, 94, 0.28);
   pointer-events: none;
   z-index: 0;
 }
 
-/* Label interna do botão acima dos efeitos */
+/* Label interna do botão acima dos efeitos (se usar span.btn-label) */
 .btn-primary .btn-label {
   z-index: 1;
   position: relative;
@@ -224,7 +241,12 @@ body {
   left: 0;
   width: 40%;
   height: 100%;
-  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.14) 50%, rgba(255,255,255,0) 100%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
   transform: translateX(-150%) skewX(-20deg);
   pointer-events: none;
   z-index: 0;
@@ -234,18 +256,37 @@ body {
 
 /* Animação de pulso vertical do botão */
 @keyframes pulse {
-  0% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-3px) scale(1.02); }
-  100% { transform: translateY(0) scale(1); }
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.02);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
 }
 
 /* Animação da faixa de brilho deslizante */
 @keyframes shimmer {
-  0% { transform: translateX(-150%) skewX(-20deg); opacity: 0; }
-  10% { opacity: 1; }
-  50% { transform: translateX(150%) skewX(-20deg); opacity: 1; }
-  90% { opacity: 0; }
-  100% { transform: translateX(150%) skewX(-20deg); opacity: 0; }
+  0% {
+    transform: translateX(-150%) skewX(-20deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(150%) skewX(-20deg);
+    opacity: 1;
+  }
+  90% {
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(150%) skewX(-20deg);
+    opacity: 0;
+  }
 }
 
 /* Hover aumenta pulso e levanta mais o botão */
@@ -256,7 +297,6 @@ body {
 
 /* Remove animações do botão para quem evita movimento */
 @media (prefers-reduced-motion: reduce) {
-  /* Desliga animações e transições no botão */
   .btn-primary,
   .btn-primary::after {
     animation: none !important;
@@ -264,7 +304,7 @@ body {
   }
 }
 
-/* Texto auxiliar abaixo do botão */
+/* Texto auxiliar abaixo do botão (não usado atualmente) */
 .whatsapp-note {
   display: block;
   font-size: 0.8rem;
@@ -339,14 +379,12 @@ body {
 
 /* Ajustes de layout para telas maiores */
 @media (min-width: 768px) {
-  /* Centraliza o conteúdo principal na tela */
   body {
     display: flex;
     flex-direction: column;
     align-items: center;
   }
 
-  /* Limita a largura do cabeçalho em telas largas */
   .header {
     width: 100%;
     max-width: 480px;
