@@ -6,11 +6,18 @@
   font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-/* Fundo escuro e cor padrão do texto */
+/* Fundo escuro ocupando toda a altura da tela */
+html,
 body {
+  height: 100%;
+}
+
+body {
+  min-height: 100vh;
   background: radial-gradient(circle at top, #16213b 0, #020617 55%);
   color: #e5e7eb;
 }
+
 
 /* Cabeçalho fixo com degradê e sombra */
 .header {
