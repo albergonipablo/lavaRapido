@@ -1,0 +1,349 @@
+/* Reset global de estilos básicos */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Fundo escuro e cor padrão do texto */
+body {
+  background: radial-gradient(circle at top, #16213b 0, #020617 55%);
+  color: #e5e7eb;
+}
+
+/* Cabeçalho fixo com degradê e sombra */
+.header {
+  background: linear-gradient(135deg, #091752, #0b1120);
+  color: #f9fafb;
+  padding: 14px 18px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.9);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+/* Container da marca com logo e texto */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Área da logo com tamanho fixo */
+.brand-logo {
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Imagem da logo com brilho azul */
+.brand-logo img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.7));
+}
+
+/* Wrapper da logo para o efeito de brilho */
+.brand-logo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+/* Transição suave da imagem da logo */
+.brand-logo img {
+  transition: transform 260ms cubic-bezier(.2,.8,.2,1), filter 260ms ease;
+  backface-visibility: hidden;
+  transform-origin: center center;
+  display: block;
+}
+
+/* Faixa de brilho passando sobre a logo */
+.brand-logo::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 140%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.32) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-20deg) translateX(-100%);
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform, opacity;
+  animation: logo-shine 3.6s ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+
+/* Animação do brilho deslizante na logo */
+@keyframes logo-shine {
+  0% { transform: skewX(-20deg) translateX(-100%); opacity: 0; }
+  20% { opacity: 0.32; }
+  50% { transform: skewX(-20deg) translateX(100%); opacity: 0.32; }
+  80% { opacity: 0; }
+  100% { transform: skewX(-20deg) translateX(100%); opacity: 0; }
+}
+
+/* Leve zoom e brilho extra na logo ao hover */
+.brand-logo:hover img {
+  transform: scale(1.02);
+  filter: brightness(1.03) saturate(1.02);
+}
+
+/* Desativa animação da logo para quem evita movimento */
+@media (prefers-reduced-motion: reduce) {
+  /* Remove o brilho animado na logo */
+  .brand-logo::after {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+
+/* Título principal da marca */
+.brand-text h1 {
+  font-family: "Space Grotesk", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+
+/* Slogan ao lado da logo */
+.brand-text p {
+  font-size: 0.8rem;
+  opacity: 0.9;
+}
+
+/* Área principal centralizada e limitada em largura */
+.main {
+  padding: 20px 16px 16px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* Bloco principal de destaque (hero) */
+.hero {
+  margin-bottom: 26px;
+}
+
+/* Título da seção de destaque */
+.hero h2 {
+  font-family: "Space Grotesk", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1.3rem;
+  margin-bottom: 14px;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+/* Textos descritivos da seção hero */
+.hero p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 10px;
+  color: #cbd5f5;
+}
+
+/* Espaço extra após o último parágrafo da hero */
+.hero p:last-of-type {
+  margin-bottom: 22px;
+}
+
+/* Estilo base do botão principal */
+.btn-primary {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: linear-gradient(135deg, #22c55e, #4ade80);
+  color: #0b1120;
+  text-decoration: none;
+  padding: 13px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 10px;
+  box-shadow: 0 12px 30px rgba(34, 197, 94, 0.4);
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    filter 0.16s ease;
+}
+
+/* Efeito simples de hover no botão */
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(34, 197, 94, 0.55);
+  filter: brightness(1.05);
+}
+
+/* Aparência do botão ao ser clicado */
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 8px 20px rgba(34, 197, 94, 0.35);
+  filter: brightness(0.97);
+}
+
+/* Animação de pulso e shimmer do botão */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  will-change: transform, opacity;
+  animation: pulse 1.8s cubic-bezier(.4,0,.2,1) infinite;
+}
+
+/* Glow estático em volta do botão */
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  box-shadow: 0 12px 30px rgba(34,197,94,0.28);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Label interna do botão acima dos efeitos */
+.btn-primary .btn-label {
+  z-index: 1;
+  position: relative;
+}
+
+/* Faixa de brilho que cruza o botão */
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.14) 50%, rgba(255,255,255,0) 100%);
+  transform: translateX(-150%) skewX(-20deg);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, opacity;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* Animação de pulso vertical do botão */
+@keyframes pulse {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-3px) scale(1.02); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* Animação da faixa de brilho deslizante */
+@keyframes shimmer {
+  0% { transform: translateX(-150%) skewX(-20deg); opacity: 0; }
+  10% { opacity: 1; }
+  50% { transform: translateX(150%) skewX(-20deg); opacity: 1; }
+  90% { opacity: 0; }
+  100% { transform: translateX(150%) skewX(-20deg); opacity: 0; }
+}
+
+/* Hover aumenta pulso e levanta mais o botão */
+.btn-primary:hover {
+  animation-duration: 1.2s;
+  transform: translateY(-6px) scale(1.03);
+}
+
+/* Remove animações do botão para quem evita movimento */
+@media (prefers-reduced-motion: reduce) {
+  /* Desliga animações e transições no botão */
+  .btn-primary,
+  .btn-primary::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Texto auxiliar abaixo do botão */
+.whatsapp-note {
+  display: block;
+  font-size: 0.8rem;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+
+/* Card com fundo translúcido e borda */
+.card {
+  background: rgba(15, 23, 42, 0.7);
+  border-radius: 16px;
+  padding: 14px 14px;
+  margin-bottom: 14px;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  backdrop-filter: blur(10px);
+}
+
+/* Título de cada card de conteúdo */
+.card h3 {
+  font-family: "Space Grotesk", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  margin-bottom: 8px;
+  color: #e5e7eb;
+  font-weight: 600;
+}
+
+/* Texto interno dos cards */
+.card p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #d1d5db;
+}
+
+/* Lista sem marcadores padrão */
+.list {
+  list-style: none;
+  padding-left: 0;
+}
+
+/* Itens da lista com recuo para o marcador custom */
+.list li {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: #d1d5db;
+  position: relative;
+  padding-left: 18px;
+}
+
+/* Bolinha verde luminosa da lista */
+.list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: radial-gradient(circle, #22c55e, #16a34a);
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.6);
+}
+
+/* Rodapé com texto de direitos autorais */
+.footer {
+  text-align: center;
+  font-size: 0.75rem;
+  color: #9199a8;
+  padding: 14px 8px 22px;
+  margin-top: 8px;
+  border-top: 1px solid rgba(31, 41, 55, 0.8);
+}
+
+/* Ajustes de layout para telas maiores */
+@media (min-width: 768px) {
+  /* Centraliza o conteúdo principal na tela */
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Limita a largura do cabeçalho em telas largas */
+  .header {
+    width: 100%;
+    max-width: 480px;
+    border-radius: 0 0 18px 18px;
+    margin-top: 10px;
+  }
+}
